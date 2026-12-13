@@ -1,0 +1,29 @@
+name: Check Windows Runner Access
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: [self-hosted, windows, x64]
+
+    steps:
+      - name: Check runner identity
+        shell: powershell
+        run: |
+          whoami
+
+      - name: Check environment file
+        shell: powershell
+        run: |
+          $path = "${{ vars.OMSEEK_ENV_PATH }}"
+
+          Write-Host "Checking environment file..."
+
+          if (Test-Path -LiteralPath $path -PathType Leaf) {
+              Write-Host "SUCCESS: Runner can access the environment file."
+          }
+          else {
+              Write-Error "FAILED: Environment file not found or inaccessible."
+              exit 1
+          }
