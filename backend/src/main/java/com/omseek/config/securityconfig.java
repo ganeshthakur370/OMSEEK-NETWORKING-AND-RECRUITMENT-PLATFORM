@@ -56,6 +56,7 @@ public class securityconfig {
                 .requestMatchers("/public/**").permitAll()
                 .requestMatchers("/files/download/**").permitAll()
                 .requestMatchers("/ws/**").permitAll()
+                .requestMatchers("/api/health").permitAll()
                 .requestMatchers("/actuator/health", "/actuator/info", "/actuator/prometheus").permitAll()
                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .anyRequest().authenticated()
